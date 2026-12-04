@@ -1,0 +1,410 @@
+{
+  "$comment": [
+    "Method codes and required extra fields of the merchant API; the single source of truth shared by the five language SDKs.",
+    "Extracted from the gateway's payment and payout validators and checked by hand.",
+    "codes is the gateway's method-code allowlist for that currency and direction; the SDK rejects any other code before sending. An empty list means no allowlist is known and the SDK must not reject on that basis.",
+    "required fields are always mandatory; byMethod lists the extra fields a specific method code requires.",
+    "The SDK only checks structure, presence and explicitly listed field types. Format checks (phone-number length, email, IFSC length, ...) stay with the gateway:",
+    "a copy in the SDK would drift from the gateway, and merchants could only get the fix by waiting for an SDK release.",
+    "allowEmpty lists required string fields that may be empty; omission, null and non-string values remain invalid.",
+    "optionalNullableStringsByMethod lists optional string fields for one method code; omission, null and empty strings are accepted, but other non-string values are invalid."
+  ],
+  "rules": {
+    "payment": {
+      "ARS": {
+        "codes": [
+          "BANK_TRANSFER",
+          "CVU",
+          "QRIS"
+        ],
+        "required": [
+          "documentNumber",
+          "documentType",
+          "email",
+          "firstName",
+          "lastName"
+        ],
+        "byMethod": {
+          "CVU": [
+            "phone"
+          ],
+          "QRIS": [
+            "phone"
+          ]
+        }
+      },
+      "BDT": {
+        "codes": [
+          "BD_BKASH",
+          "BD_NAGAD"
+        ],
+        "required": [
+          "accountName",
+          "email",
+          "mobile"
+        ]
+      },
+      "BRL": {
+        "codes": [
+          "PIX"
+        ],
+        "required": []
+      },
+      "CLP": {
+        "codes": [
+          "KHIPU",
+          "MACH",
+          "PAGO46",
+          "WEBPAY"
+        ],
+        "required": [
+          "customerEmail",
+          "customerName",
+          "documentNumber",
+          "documentType"
+        ]
+      },
+      "COP": {
+        "codes": [
+          "BREB",
+          "NEQUI",
+          "PSE"
+        ],
+        "required": [],
+        "byMethod": {
+          "BREB": [
+            "customerEmail",
+            "customerName",
+            "customerPhone",
+            "documentNumber",
+            "documentType"
+          ]
+        }
+      },
+      "IDR": {
+        "codes": [
+          "ID_DANA",
+          "ID_GOPAY",
+          "ID_LINKAJA",
+          "ID_OVO",
+          "ID_QRIS",
+          "ID_SHOPEEPAY",
+          "ID_VA"
+        ],
+        "required": [
+          "accountName",
+          "bankCode",
+          "email",
+          "mobile"
+        ]
+      },
+      "INR": {
+        "codes": [
+          "IN_UPI"
+        ],
+        "required": [
+          "accountName",
+          "email",
+          "mobile"
+        ]
+      },
+      "MXN": {
+        "codes": [
+          "CASH",
+          "OXXO",
+          "SPEI"
+        ],
+        "required": []
+      },
+      "PEN": {
+        "codes": [
+          "BANK_TRANSFER",
+          "CASH",
+          "E_WALLET"
+        ],
+        "required": [
+          "customerEmail",
+          "customerName",
+          "customerPhone",
+          "documentNumber",
+          "documentType"
+        ]
+      },
+      "PHP": {
+        "codes": [
+          "PH_GCASH",
+          "PH_GCASH_QR",
+          "PH_GRAB",
+          "PH_MAYA",
+          "PH_MAYA_QR",
+          "PH_NATIVE_GCASH",
+          "PH_QRIS"
+        ],
+        "required": []
+      },
+      "PKR": {
+        "codes": [
+          "PK_EASYPAISA",
+          "PK_EASYPAISA_QRPH",
+          "PK_JAZZCASH",
+          "PK_JAZZCASH_QRPH"
+        ],
+        "required": []
+      },
+      "TRY": {
+        "codes": [
+          "BANK_TRANSFER"
+        ],
+        "required": [
+          "customerName"
+        ]
+      },
+      "USD": {
+        "codes": [
+          "CASH_APP"
+        ],
+        "required": [
+          "name",
+          "phone",
+          "email",
+          "ipAddress"
+        ]
+      }
+    },
+    "payout": {
+      "ARS": {
+        "codes": [
+          "BANK_TRANSFER"
+        ],
+        "required": [
+          "accountNo",
+          "accountType",
+          "documentNumber",
+          "documentType",
+          "email",
+          "firstName",
+          "lastName",
+          "phone"
+        ],
+        "optionalNullableStringsByMethod": {
+          "BANK_TRANSFER": [
+            "address"
+          ]
+        }
+      },
+      "BDT": {
+        "codes": [
+          "BD_BKASH",
+          "BD_NAGAD"
+        ],
+        "required": [
+          "accountName",
+          "accountNo",
+          "email",
+          "mobile"
+        ]
+      },
+      "BRL": {
+        "codes": [
+          "PIX"
+        ],
+        "required": [
+          "key",
+          "keyType"
+        ]
+      },
+      "CLP": {
+        "codes": [
+          "BANK_TRANSFER"
+        ],
+        "required": [
+          "accountName",
+          "accountNo",
+          "accountType",
+          "bankCode",
+          "customerEmail",
+          "customerPhone",
+          "documentNumber",
+          "documentType"
+        ]
+      },
+      "COP": {
+        "codes": [
+          "BANK_CARD",
+          "BANK_TRANSFER",
+          "BREB",
+          "TRANSFIYA"
+        ],
+        "required": [
+          "customerEmail",
+          "customerName",
+          "customerPhone",
+          "documentNumber",
+          "documentType"
+        ],
+        "byMethod": {
+          "BANK_CARD": [
+            "accountNo",
+            "bankName"
+          ],
+          "BANK_TRANSFER": [
+            "accountNo",
+            "bankName"
+          ],
+          "BREB": [
+            "accountNo"
+          ]
+        }
+      },
+      "IDR": {
+        "codes": [
+          "ID_BANK_TRANSFER",
+          "ID_DANA",
+          "ID_GOPAY",
+          "ID_LINKAJA",
+          "ID_OVO",
+          "ID_SHOPEEPAY"
+        ],
+        "required": [
+          "accountName",
+          "accountNo",
+          "bankCode",
+          "email",
+          "mobile"
+        ]
+      },
+      "INR": {
+        "codes": [
+          "IN_IFSC",
+          "IN_UPI"
+        ],
+        "required": [
+          "email",
+          "mobile",
+          "name"
+        ],
+        "byMethod": {
+          "IN_IFSC": [
+            "account",
+            "ifsc"
+          ]
+        }
+      },
+      "MXN": {
+        "codes": [
+          "BANK_TRANSFER"
+        ],
+        "required": [
+          "accountName",
+          "accountNo",
+          "accountType",
+          "bankCode",
+          "bankName"
+        ]
+      },
+      "PEN": {
+        "codes": [
+          "BANK_TRANSFER",
+          "E_WALLET"
+        ],
+        "required": [
+          "accountName",
+          "accountNo",
+          "bankCode",
+          "customerEmail",
+          "customerPhone",
+          "documentNumber",
+          "documentType"
+        ],
+        "byMethod": {
+          "BANK_TRANSFER": [
+            "accountType",
+            "cciNo"
+          ]
+        }
+      },
+      "PHP": {
+        "codes": [
+          "PH_DF_BANK",
+          "PH_DF_WALLET",
+          "PH_GCASH",
+          "PH_MAYA"
+        ],
+        "required": [
+          "accountName",
+          "accountNo",
+          "email",
+          "mobile"
+        ],
+        "byMethod": {
+          "PH_DF_BANK": [
+            "bankCode"
+          ],
+          "PH_DF_WALLET": [
+            "bankCode"
+          ]
+        }
+      },
+      "PKR": {
+        "codes": [
+          "PK_BANK",
+          "PK_EASYPAISA",
+          "PK_JAZZCASH"
+        ],
+        "required": [
+          "accountNo",
+          "cnic",
+          "mobile"
+        ],
+        "byMethod": {
+          "PK_BANK": [
+            "bankCode"
+          ]
+        }
+      },
+      "TRY": {
+        "codes": [
+          "BANK_TRANSFER",
+          "PAPARA"
+        ],
+        "required": [
+          "accountName",
+          "accountNo"
+        ],
+        "byMethod": {
+          "BANK_TRANSFER": [
+            "bankCode",
+            "bankName"
+          ]
+        }
+      },
+      "USD": {
+        "codes": [
+          "CASH_APP",
+          "PAYPAL",
+          "CHIME"
+        ],
+        "required": [
+          "name",
+          "phone",
+          "email",
+          "accountNo",
+          "firstName",
+          "lastName",
+          "dateOfBirth",
+          "countryOfResidence",
+          "stateOfResidence",
+          "cardCity",
+          "cardStreet",
+          "cardPostCode"
+        ]
+      }
+    }
+  },
+  "aggregateMode": {
+    "code": "ALL",
+    "direction": "payment",
+    "codeOnly": true,
+    "skipMethodRequired": true
+  }
+}
